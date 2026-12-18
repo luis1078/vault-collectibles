@@ -1,8 +1,10 @@
+import type React from "react";
 import Link from "next/link";
 import type { Tarjeta } from "@/db/consultas";
 import { NOMBRE_ESCALA, NOMBRE_ESTADO, sku } from "@/lib/etiquetas";
 import { soles } from "@/lib/precios";
 import { urlImagen } from "@/lib/imagenes";
+import { fondoProducto } from "@/lib/arte";
 
 export function Insignia({ estado, stock }: { estado: Tarjeta["estado"]; stock: number }) {
   if (estado === "en_stock" && stock > 0 && stock <= 3) {
@@ -14,7 +16,7 @@ export function Insignia({ estado, stock }: { estado: Tarjeta["estado"]; stock: 
 export function TarjetaProducto({ p }: { p: Tarjeta }) {
   return (
     <Link href={`/p/${p.slug}`} className={`tarjeta ${p.estado}`}>
-      <div className="tarjeta-img">
+      <div className="tarjeta-img con-fondo" style={{ "--fondo-foto": fondoProducto(p.slug) } as React.CSSProperties}>
         {p.imagen ? <img src={urlImagen(p.imagen.ruta)} alt="" loading="lazy" width={400} height={500} /> : null}
         <div className="tarjeta-etiquetas">
           <Insignia estado={p.estado} stock={p.stock} />

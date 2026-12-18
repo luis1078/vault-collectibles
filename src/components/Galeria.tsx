@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import type React from "react";
 import { urlImagen } from "@/lib/imagenes";
 
 type Img = { id: number; ruta: string; alt: string };
 
-export function Galeria({ imagenes, nombre, nota = false }: { imagenes: Img[]; nombre: string; nota?: boolean }) {
+export function Galeria({ imagenes, nombre, nota = false, fondo }: { imagenes: Img[]; nombre: string; nota?: boolean; fondo?: string }) {
   const [i, setI] = useState(0);
   if (!imagenes.length) return <div className="galeria-principal" aria-label={`${nombre}: sin imágenes`} />;
   const actual = imagenes[Math.min(i, imagenes.length - 1)];
@@ -23,7 +24,7 @@ export function Galeria({ imagenes, nombre, nota = false }: { imagenes: Img[]; n
         if (e.key === "ArrowLeft") mover(-1);
       }}
     >
-      <div className="galeria-principal">
+      <div className="galeria-principal con-fondo" style={fondo ? ({ "--fondo-foto": fondo } as React.CSSProperties) : undefined}>
         <img src={urlImagen(actual.ruta)} alt={actual.alt || nombre} width={800} height={1000} />
       </div>
       {imagenes.length > 1 ? (
@@ -36,7 +37,7 @@ export function Galeria({ imagenes, nombre, nota = false }: { imagenes: Img[]; n
               aria-label={`Ver imagen ${n + 1} de ${imagenes.length}`}
               onClick={() => setI(n)}
             >
-              <img src={urlImagen(img.ruta)} alt="" loading="lazy" width={160} height={200} />
+              <img src={urlImagen(img.ruta)} alt="" loading="lazy" width={160} height={200} style={fondo ? { background: fondo } : undefined} />
             </button>
           ))}
         </div>

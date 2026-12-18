@@ -63,6 +63,15 @@ const FONDOS: [number, number, number][] = [
   [186, 32, 83],
 ];
 
+/** Color de fondo del producto (el mismo que usa su ilustración). La tienda lo pone detrás de las fotos
+ *  con fondo transparente (PNG/WebP recortados), así fotos e ilustraciones quedan parejas. */
+export function fondoProducto(slug: string): string {
+  const r = semilla(slug);
+  tipoDeFigura(slug, r); // mismo orden de sorteos que dibujarFigura
+  const [h, sat, l] = FONDOS[Math.floor(r() * FONDOS.length)];
+  return `linear-gradient(hsl(${h} ${sat}% ${l}%), hsl(${h} ${sat - 4}% ${l - 6}%) 72%, hsl(${h} ${sat - 8}% ${l - 11}%))`;
+}
+
 /** vista 1 = frente, 2 = del otro lado (espejada, luz contraria), 3 = detalle (más cerca). */
 export function dibujarFigura(slug: string, vista: 1 | 2 | 3): string {
   const r = semilla(slug);

@@ -4,6 +4,8 @@ import { Rejilla } from "@/components/TarjetaProducto";
 import { diasHasta, NOMBRE_ESCALA } from "@/lib/etiquetas";
 import { leerFiltros } from "@/lib/filtros";
 import { soles } from "@/lib/precios";
+import { fondoProducto } from "@/lib/arte";
+import type React from "react";
 import { urlImagen } from "@/lib/imagenes";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +30,8 @@ export default async function Portada() {
       {principal ? (
         <section className="destacado" aria-labelledby="t-destacado">
           <div className="contenedor destacado-fila">
-            <Link href={`/p/${principal.slug}`} className="destacado-img" tabIndex={-1} aria-hidden="true">
+            <Link href={`/p/${principal.slug}`} className="destacado-img con-fondo" tabIndex={-1} aria-hidden="true"
+              style={{ "--fondo-foto": fondoProducto(principal.slug) } as React.CSSProperties}>
               {principal.imagen ? <img src={urlImagen(principal.imagen.ruta)} alt="" width={800} height={1000} /> : null}
             </Link>
             <div className="destacado-texto">
