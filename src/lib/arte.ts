@@ -1,5 +1,6 @@
-// Ilustraciones de demostración: una figura estilizada sobre un pedestal, dibujada en SVG a partir
-// del slug (siempre la misma para el mismo producto). Así la tienda no usa fotos ni logos oficiales.
+// Imágenes de demostración: "foto de estudio" de un prototipo sin pintar (resina gris mate sobre fondo
+// claro), dibujada en SVG a partir del slug, así que siempre sale igual para el mismo producto.
+// Las tiendas reales enseñan así los prototipos en preventa; aquí además evita usar fotos o logos oficiales.
 
 function semilla(texto: string): () => number {
   let h = 2166136261;
@@ -12,101 +13,99 @@ function semilla(texto: string): () => number {
   };
 }
 
-type Paleta = { fondo1: string; fondo2: string; cuerpo1: string; cuerpo2: string; brillo: string; acento: string };
-
-function paleta(r: () => number): Paleta {
-  const tono = Math.floor(r() * 360);
-  const acento = (tono + 150 + Math.floor(r() * 60)) % 360;
-  return {
-    fondo1: `hsl(${tono} 35% 16%)`,
-    fondo2: `hsl(${tono} 40% 5%)`,
-    cuerpo1: `hsl(${tono} 25% 46%)`,
-    cuerpo2: `hsl(${tono} 30% 14%)`,
-    brillo: `hsl(${tono} 70% 78%)`,
-    acento: `hsl(${acento} 85% 60%)`,
-  };
-}
-
-// Tres siluetas: guerrero con capa, mecha y criatura alada. Coordenadas en un lienzo de 800 x 1000.
-const SILUETAS = {
+// Siluetas en un lienzo de 800 x 1000, apoyadas en y = 760 (la parte de arriba de la base).
+const FIGURAS = {
   guerrero: `
-    <path d="M330 300 C250 420 230 640 250 790 L550 790 C570 640 550 420 470 300 Z" fill="url(#capa)" opacity=".9"/>
-    <path d="M360 560 L340 790 L392 790 L400 610 L408 790 L460 790 L440 560 Z" fill="url(#cuerpo)"/>
-    <path d="M345 330 C345 300 455 300 455 330 L470 560 L330 560 Z" fill="url(#cuerpo)"/>
-    <path d="M345 335 L290 470 L310 480 L362 380 Z M455 335 L520 450 L500 462 L440 380 Z" fill="url(#cuerpo)"/>
-    <ellipse cx="400" cy="262" rx="42" ry="50" fill="url(#cuerpo)"/>
-    <path d="M512 455 L640 150 L650 156 L526 462 Z" fill="url(#hoja)"/>
-    <rect x="496" y="446" width="44" height="10" rx="4" transform="rotate(-22 518 451)" fill="var(--acento)"/>`,
+    <path d="M338 318 C268 430 246 620 262 760 L538 760 C552 620 532 430 462 318 Z" fill="url(#resinaOscura)"/>
+    <path d="M362 560 L346 760 L394 760 L400 612 L406 760 L454 760 L438 560 Z" fill="url(#resina)"/>
+    <path d="M348 340 C348 312 452 312 452 340 L466 566 L334 566 Z" fill="url(#resina)"/>
+    <path d="M350 346 L298 470 L316 480 L366 388 Z M450 346 L512 452 L494 462 L436 388 Z" fill="url(#resina)"/>
+    <ellipse cx="400" cy="276" rx="40" ry="48" fill="url(#resina)"/>
+    <path d="M504 458 L622 168 L632 173 L518 465 Z" fill="url(#resinaClara)"/>`,
   mecha: `
-    <path d="M335 600 L315 790 L385 790 L395 640 Z M465 600 L485 790 L415 790 L405 640 Z" fill="url(#cuerpo)"/>
-    <path d="M330 340 L470 340 L490 470 L455 610 L345 610 L310 470 Z" fill="url(#cuerpo)"/>
-    <path d="M250 330 L335 320 L345 400 L270 430 Z M550 330 L465 320 L455 400 L530 430 Z" fill="url(#cuerpo)"/>
-    <path d="M262 432 L240 600 L280 606 L300 440 Z M538 432 L560 600 L520 606 L500 440 Z" fill="url(#cuerpo)"/>
-    <path d="M360 230 L440 230 L452 320 L348 320 Z" fill="url(#cuerpo)"/>
-    <rect x="368" y="262" width="64" height="12" rx="6" fill="var(--acento)" filter="url(#resplandor)"/>
-    <circle cx="400" cy="440" r="22" fill="var(--acento)" filter="url(#resplandor)" opacity=".9"/>`,
+    <path d="M336 600 L318 760 L386 760 L396 640 Z M464 600 L482 760 L414 760 L404 640 Z" fill="url(#resina)"/>
+    <path d="M332 344 L468 344 L488 470 L454 608 L346 608 L312 470 Z" fill="url(#resina)"/>
+    <path d="M256 336 L338 326 L348 404 L276 432 Z M544 336 L462 326 L452 404 L524 432 Z" fill="url(#resinaOscura)"/>
+    <path d="M266 434 L246 596 L284 602 L302 442 Z M534 434 L554 596 L516 602 L498 442 Z" fill="url(#resina)"/>
+    <path d="M362 238 L438 238 L450 326 L350 326 Z" fill="url(#resina)"/>
+    <rect x="370" y="270" width="60" height="10" rx="3" fill="#55524d"/>
+    <circle cx="400" cy="444" r="18" fill="#5d5a55"/>`,
   criatura: `
-    <path d="M400 380 C300 250 160 230 90 300 C170 310 210 360 240 430 C280 420 330 430 360 460 Z" fill="url(#capa)" opacity=".85"/>
-    <path d="M400 380 C500 250 640 230 710 300 C630 310 590 360 560 430 C520 420 470 430 440 460 Z" fill="url(#capa)" opacity=".85"/>
-    <path d="M300 790 C280 660 310 520 400 460 C490 520 520 660 500 790 Z" fill="url(#cuerpo)"/>
-    <path d="M370 470 C360 400 370 330 400 300 C430 330 440 400 430 470 Z" fill="url(#cuerpo)"/>
-    <path d="M360 300 C350 240 380 205 400 200 C420 205 450 240 440 300 Z" fill="url(#cuerpo)"/>
-    <path d="M372 220 L340 150 L388 210 Z M428 220 L460 150 L412 210 Z" fill="url(#hoja)"/>
-    <circle cx="386" cy="250" r="6" fill="var(--acento)" filter="url(#resplandor)"/>
-    <circle cx="414" cy="250" r="6" fill="var(--acento)" filter="url(#resplandor)"/>
-    <path d="M500 760 C600 760 650 700 640 640" stroke="url(#cuerpo)" stroke-width="26" fill="none" stroke-linecap="round"/>`,
+    <path d="M400 392 C302 262 168 244 100 312 C176 322 214 370 242 440 C282 430 332 440 362 470 Z" fill="url(#resinaOscura)"/>
+    <path d="M400 392 C498 262 632 244 700 312 C624 322 586 370 558 440 C518 430 468 440 438 470 Z" fill="url(#resinaOscura)"/>
+    <path d="M302 760 C282 640 312 520 400 466 C488 520 518 640 498 760 Z" fill="url(#resina)"/>
+    <path d="M372 476 C362 408 372 340 400 312 C428 340 438 408 428 476 Z" fill="url(#resina)"/>
+    <path d="M362 312 C352 254 382 220 400 214 C418 220 448 254 438 312 Z" fill="url(#resina)"/>
+    <path d="M374 232 L344 166 L390 224 Z M426 232 L456 166 L410 224 Z" fill="url(#resinaClara)"/>
+    <path d="M496 742 C590 742 636 690 628 636" stroke="url(#resina)" stroke-width="24" fill="none" stroke-linecap="round"/>`,
 } as const;
 
-/**
- * vista 1 = frente, 2 = lateral (espejada y con otra luz), 3 = detalle (acercamiento al torso).
- */
+// La silueta sale del nombre del producto (un mecha no puede salir como dragón); si no hay pista, al azar.
+const PISTAS: [keyof typeof FIGURAS, RegExp][] = [
+  ["mecha", /mecha|mk-|titan|armadura|unidad|condor|vicuna|kallpa|robot|oraculo/],
+  ["criatura", /dragon|cria|kraken|escamas|oni|bestia|criatura|sirena/],
+  ["guerrero", /guardian|caballero|hechicera|kage|kunoichi|runner|detective|navegante|jinete|glitch|shinobi/],
+];
+
+function tipoDeFigura(slug: string, r: () => number): keyof typeof FIGURAS {
+  for (const [tipo, patron] of PISTAS) if (patron.test(slug)) return tipo;
+  const tipos = Object.keys(FIGURAS) as (keyof typeof FIGURAS)[];
+  return tipos[Math.floor(r() * tipos.length)];
+}
+
+/** vista 1 = frente, 2 = del otro lado (espejada, luz contraria), 3 = detalle (más cerca). */
 export function dibujarFigura(slug: string, vista: 1 | 2 | 3): string {
   const r = semilla(slug);
-  const c = paleta(r);
-  const tipos = Object.keys(SILUETAS) as (keyof typeof SILUETAS)[];
-  const tipo = tipos[Math.floor(r() * tipos.length)];
-  const viewBox = vista === 3 ? "220 150 360 450" : "0 0 800 1000";
+  const tipo = tipoDeFigura(slug, r);
+  const fondoTono = Math.floor(r() * 40) + 25; // fondo cálido o frío según el producto, siempre neutro
+  const base = r() < 0.5 ? "redonda" : "cuadrada";
+  const viewBox = vista === 3 ? "210 140 380 475" : "0 0 800 1000";
   const espejo = vista === 2 ? 'transform="translate(800 0) scale(-1 1)"' : "";
-  const luzX = vista === 2 ? "70%" : "35%";
-  const particulas = Array.from({ length: 26 }, () => {
-    const x = Math.round(r() * 800);
-    const y = Math.round(r() * 760);
-    const rad = (r() * 2.2 + 0.6).toFixed(1);
-    return `<circle cx="${x}" cy="${y}" r="${rad}" fill="${c.brillo}" opacity="${(r() * 0.5 + 0.1).toFixed(2)}"/>`;
-  }).join("");
+  const luz = vista === 2 ? { x1: 1, x2: 0 } : { x1: 0, x2: 1 };
+
+  const pedestal =
+    base === "redonda"
+      ? `<path d="M210 760 L210 812 C210 846 590 846 590 812 L590 760 Z" fill="url(#base)"/>
+         <ellipse cx="400" cy="760" rx="190" ry="30" fill="#2b2a28"/>
+         <ellipse cx="400" cy="757" rx="186" ry="27" fill="none" stroke="#4a4844" stroke-width="2"/>`
+      : `<path d="M200 760 L600 760 L620 832 L180 832 Z" fill="url(#base)"/>
+         <path d="M232 744 L568 744 L600 760 L200 760 Z" fill="#2b2a28"/>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img">
   <defs>
-    <radialGradient id="fondo" cx="${luzX}" cy="30%" r="85%">
-      <stop offset="0" stop-color="${c.fondo1}"/><stop offset="1" stop-color="${c.fondo2}"/>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="hsl(${fondoTono} 8% 93%)"/>
+      <stop offset=".72" stop-color="hsl(${fondoTono} 7% 86%)"/>
+      <stop offset="1" stop-color="hsl(${fondoTono} 6% 80%)"/>
+    </linearGradient>
+    <radialGradient id="vineta" cx="50%" cy="45%" r="75%">
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/>
     </radialGradient>
-    <linearGradient id="foco" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${c.brillo}" stop-opacity=".22"/><stop offset="1" stop-color="${c.brillo}" stop-opacity="0"/>
+    <linearGradient id="resina" x1="${luz.x1}" y1="0" x2="${luz.x2}" y2=".3">
+      <stop offset="0" stop-color="#b7b4ae"/><stop offset=".45" stop-color="#8f8c87"/><stop offset="1" stop-color="#5e5b57"/>
     </linearGradient>
-    <linearGradient id="cuerpo" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${c.brillo}"/><stop offset=".25" stop-color="${c.cuerpo1}"/><stop offset="1" stop-color="${c.cuerpo2}"/>
+    <linearGradient id="resinaOscura" x1="${luz.x1}" y1="0" x2="${luz.x2}" y2=".4">
+      <stop offset="0" stop-color="#8a8782"/><stop offset="1" stop-color="#4c4a46"/>
     </linearGradient>
-    <linearGradient id="capa" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${c.acento}" stop-opacity=".85"/><stop offset="1" stop-color="${c.cuerpo2}"/>
+    <linearGradient id="resinaClara" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#8f8c87"/><stop offset="1" stop-color="#d4d1cb"/>
     </linearGradient>
-    <linearGradient id="hoja" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="${c.cuerpo1}"/><stop offset="1" stop-color="#fff"/>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#151413"/><stop offset=".3" stop-color="#2e2d2a"/><stop offset="1" stop-color="#0e0e0d"/>
     </linearGradient>
-    <linearGradient id="pedestal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a2620"/><stop offset="1" stop-color="#0d0c0a"/>
-    </linearGradient>
-    <filter id="resplandor" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="sombra" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="grano">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${Math.floor(r() * 99)}"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0"/>
     </filter>
   </defs>
   <rect width="800" height="1000" fill="url(#fondo)"/>
-  <polygon points="300,0 500,0 700,860 100,860" fill="url(#foco)"/>
-  ${particulas}
-  <ellipse cx="400" cy="880" rx="300" ry="40" fill="#000" opacity=".5"/>
-  <path d="M150 800 L650 800 L620 900 L180 900 Z" fill="url(#pedestal)"/>
-  <ellipse cx="400" cy="800" rx="250" ry="34" fill="#1d1a16" stroke="#c9a45c" stroke-width="3"/>
-  <rect x="330" y="852" width="140" height="22" rx="3" fill="#c9a45c" opacity=".85"/>
-  <g ${espejo}>${SILUETAS[tipo].replaceAll("var(--acento)", c.acento)}</g>
-  <text x="790" y="988" text-anchor="end" font-family="sans-serif" font-size="18" fill="#fff" opacity=".35">VAULT · ILUSTRACIÓN DEMO</text>
+  <ellipse cx="400" cy="842" rx="250" ry="22" fill="#000" opacity=".28" filter="url(#sombra)"/>
+  ${pedestal}
+  <rect x="356" y="790" width="88" height="14" rx="1" fill="#8d8a84" opacity=".8"/>
+  <g ${espejo}>${FIGURAS[tipo]}</g>
+  <rect width="800" height="1000" fill="url(#vineta)"/>
+  <rect width="800" height="1000" filter="url(#grano)"/>
+  <text x="24" y="980" font-family="Arial, sans-serif" font-size="15" letter-spacing="2" fill="#000" opacity=".35">PROTOTIPO · IMAGEN REFERENCIAL</text>
 </svg>`;
 }

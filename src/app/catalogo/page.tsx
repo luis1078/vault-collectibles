@@ -30,9 +30,32 @@ export default async function Catalogo({ searchParams }: { searchParams: Promise
     ...(f.max != null ? [{ texto: `Hasta S/ ${f.max}`, href: urlCatalogo(f, { max: null, pagina: 1 }) }] : []),
   ];
 
-  const titulo = f.estado === "preventa" ? "Preventas" : f.estado === "en_stock" ? "En stock" : "Catálogo";
+  const titulo =
+    f.franquicias.length === 1
+      ? nombreFranquicia.get(f.franquicias[0]) ?? "Catálogo"
+      : f.estado === "preventa"
+        ? "Preventas"
+        : f.estado === "en_stock"
+          ? "Entrega inmediata"
+          : f.estado === "agotado"
+            ? "Agotados"
+            : "Catálogo";
 
   return (
+    <>
+    <div className="contenedor catalogo-cabeza">
+      <h1 id="t-catalogo">{titulo}</h1>
+      <div className="resumen-busqueda" aria-live="polite">
+        <span>
+          {total} {total === 1 ? "pieza" : "piezas"}
+        </span>
+        {activos.map((a) => (
+          <Link key={a.href + a.texto} className="quitar" href={a.href} aria-label={`Quitar filtro ${a.texto}`}>
+            {a.texto}
+          </Link>
+        ))}
+      </div>
+    </div>
     <div className="contenedor catalogo">
       <aside>
         <div className="filtros-escritorio">
@@ -45,17 +68,6 @@ export default async function Catalogo({ searchParams }: { searchParams: Promise
       </aside>
 
       <section aria-labelledby="t-catalogo">
-        <h1 id="t-catalogo">{titulo}</h1>
-        <div className="resumen-busqueda" aria-live="polite">
-          <span>
-            {total} {total === 1 ? "pieza" : "piezas"}
-          </span>
-          {activos.map((a) => (
-            <Link key={a.href + a.texto} className="quitar" href={a.href} aria-label={`Quitar filtro ${a.texto}`}>
-              {a.texto}
-            </Link>
-          ))}
-        </div>
 
         {items.length ? (
           <Rejilla items={items} />
@@ -87,5 +99,6 @@ export default async function Catalogo({ searchParams }: { searchParams: Promise
         ) : null}
       </section>
     </div>
+    </>
   );
 }

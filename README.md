@@ -17,6 +17,7 @@ Demo: <https://tienda.nobodi.dev> · Autor: [Luis Florencio](https://nobodi.dev)
 |---|---|---|
 | Web y backend | **Next.js 16** (App Router, Server Components, Server Actions) + **TypeScript** | Un solo servicio: las páginas se renderizan en el servidor (listo para SEO) y el admin no necesita una API aparte. |
 | Base de datos | **PostgreSQL 16** + **Drizzle ORM** | Migraciones SQL versionadas en `drizzle/`, tipos generados desde el esquema. |
+| Diseño | Fondo claro, Archivo (condensada en títulos), etiquetas rectangulares | Referencias: tiendas reales de estatuas (Sideshow, Prime 1). Las imágenes son "prototipos sin pintar" dibujados en SVG. |
 | Despliegue | **Docker Compose** en un servidor casero (Ubuntu) | Detrás de Caddy y un Cloudflare Tunnel. |
 
 ### Decisiones

@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { urlImagen } from "@/lib/imagenes";
 
 type Img = { id: number; ruta: string; alt: string };
 
-export function Galeria({ imagenes, nombre }: { imagenes: Img[]; nombre: string }) {
+export function Galeria({ imagenes, nombre, nota = false }: { imagenes: Img[]; nombre: string; nota?: boolean }) {
   const [i, setI] = useState(0);
   if (!imagenes.length) return <div className="galeria-principal" aria-label={`${nombre}: sin imágenes`} />;
   const actual = imagenes[Math.min(i, imagenes.length - 1)];
@@ -13,7 +14,7 @@ export function Galeria({ imagenes, nombre }: { imagenes: Img[]; nombre: string 
 
   return (
     <div
-      className="galeria"
+      className={imagenes.length > 1 ? "galeria" : "galeria sola"}
       role="region"
       aria-roledescription="galería"
       aria-label={`Imágenes de ${nombre}`}
@@ -23,7 +24,7 @@ export function Galeria({ imagenes, nombre }: { imagenes: Img[]; nombre: string 
       }}
     >
       <div className="galeria-principal">
-        <img src={actual.ruta} alt={actual.alt || nombre} width={800} height={1000} />
+        <img src={urlImagen(actual.ruta)} alt={actual.alt || nombre} width={800} height={1000} />
       </div>
       {imagenes.length > 1 ? (
         <div className="galeria-miniaturas">
@@ -35,11 +36,12 @@ export function Galeria({ imagenes, nombre }: { imagenes: Img[]; nombre: string 
               aria-label={`Ver imagen ${n + 1} de ${imagenes.length}`}
               onClick={() => setI(n)}
             >
-              <img src={img.ruta} alt="" loading="lazy" width={160} height={200} />
+              <img src={urlImagen(img.ruta)} alt="" loading="lazy" width={160} height={200} />
             </button>
           ))}
         </div>
       ) : null}
+      {nota ? <p className="galeria-nota">Imágenes referenciales del prototipo sin pintar.</p> : null}
     </div>
   );
 }

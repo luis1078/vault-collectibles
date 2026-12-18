@@ -17,6 +17,9 @@ const camposTarjeta = {
   adelantoCentimos: productos.adelantoCentimos,
   reservaHasta: productos.reservaHasta,
   edicionLimitada: productos.edicionLimitada,
+  llegadaEstimada: productos.llegadaEstimada,
+  altoCm: productos.altoCm,
+  descripcion: productos.descripcion,
   franquicia: franquicias.nombre,
   franquiciaSlug: franquicias.slug,
 };

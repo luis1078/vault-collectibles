@@ -42,3 +42,8 @@ export function aSlug(texto: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 }
+
+/** Código de catálogo visible: 6 -> "VC-0006". */
+export function sku(id: number): string {
+  return `VC-${String(id).padStart(4, "0")}`;
+}

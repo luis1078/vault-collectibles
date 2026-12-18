@@ -7,7 +7,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string; 
   return new Response(dibujarFigura(slug, Number(m[1]) as 1 | 2 | 3), {
     headers: {
       "Content-Type": "image/svg+xml; charset=utf-8",
-      "Cache-Control": "public, max-age=86400",
+      // la URL lleva ?v=<versión> (lib/imagenes.ts): se puede guardar mucho tiempo
+      "Cache-Control": "public, max-age=604800",
       "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
     },
   });

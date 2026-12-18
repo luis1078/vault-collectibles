@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { borrarImagen, moverImagen, subirImagen } from "@/app/admin/acciones";
 import type { Imagen } from "@/db/schema";
+import { urlImagen } from "@/lib/imagenes";
 
 export function Fotos({ productoId, imagenes }: { productoId: number; imagenes: Imagen[] }) {
   const [estado, accion, enviando] = useActionState(subirImagen, {});
@@ -16,7 +17,7 @@ export function Fotos({ productoId, imagenes }: { productoId: number; imagenes: 
         <div className="fotos">
           {imagenes.map((img, i) => (
             <div className="foto" key={img.id}>
-              <img src={img.ruta} alt={img.alt} loading="lazy" />
+              <img src={urlImagen(img.ruta)} alt={img.alt} loading="lazy" />
               <div className="foto-acciones">
                 <form action={moverImagen}>
                   <input type="hidden" name="id" value={img.id} />

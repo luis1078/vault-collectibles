@@ -4,6 +4,7 @@ import { listarParaAdmin } from "@/db/consultas";
 import { Insignia } from "@/components/TarjetaProducto";
 import { NOMBRE_ESCALA } from "@/lib/etiquetas";
 import { soles } from "@/lib/precios";
+import { urlImagen } from "@/lib/imagenes";
 
 export const metadata: Metadata = { title: "Productos" };
 
@@ -48,7 +49,7 @@ export default async function AdminProductos({ searchParams }: { searchParams: P
           <tbody>
             {items.map((p) => (
               <tr key={p.id}>
-                <td>{p.imagen ? <img src={p.imagen.ruta} alt="" loading="lazy" /> : null}</td>
+                <td>{p.imagen ? <img src={urlImagen(p.imagen.ruta)} alt="" loading="lazy" /> : null}</td>
                 <td>
                   <Link href={`/admin/productos/${p.id}`}>{p.nombre}</Link>
                   {p.destacado ? " ★" : ""}
