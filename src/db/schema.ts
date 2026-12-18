@@ -85,6 +85,8 @@ export const imagenes = pgTable(
     ruta: text("ruta").notNull(),
     alt: text("alt").notNull().default(""),
     orden: integer("orden").notNull().default(0),
+    // foto hecha con IA (Stable Diffusion en el homelab): la ficha lo avisa debajo de la imagen
+    generadaIa: boolean("generada_ia").notNull().default(false),
   },
   (t) => [index("imagenes_producto_idx").on(t.productoId, t.orden)],
 );

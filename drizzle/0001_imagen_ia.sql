@@ -1,0 +1,1 @@
+ALTER TABLE "imagenes" ADD COLUMN "generada_ia" boolean DEFAULT false NOT NULL;

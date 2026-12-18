@@ -4,9 +4,9 @@ import { useState } from "react";
 import type React from "react";
 import { urlImagen } from "@/lib/imagenes";
 
-type Img = { id: number; ruta: string; alt: string };
+type Img = { id: number; ruta: string; alt: string; generadaIa?: boolean };
 
-export function Galeria({ imagenes, nombre, nota = false, fondo }: { imagenes: Img[]; nombre: string; nota?: boolean; fondo?: string }) {
+export function Galeria({ imagenes, nombre, fondo }: { imagenes: Img[]; nombre: string; fondo?: string }) {
   const [i, setI] = useState(0);
   if (!imagenes.length) return <div className="galeria-principal" aria-label={`${nombre}: sin imágenes`} />;
   const actual = imagenes[Math.min(i, imagenes.length - 1)];
@@ -42,7 +42,11 @@ export function Galeria({ imagenes, nombre, nota = false, fondo }: { imagenes: I
           ))}
         </div>
       ) : null}
-      {nota ? <p className="galeria-nota">Imágenes referenciales del prototipo sin pintar.</p> : null}
+      {actual.ruta.startsWith("/arte/") ? (
+        <p className="galeria-nota">Imagen referencial del prototipo sin pintar.</p>
+      ) : actual.generadaIa ? (
+        <p className="galeria-nota">Imagen generada con IA: la pieza es ficticia.</p>
+      ) : null}
     </div>
   );
 }

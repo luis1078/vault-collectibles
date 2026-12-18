@@ -54,7 +54,7 @@ export default async function Ficha({ params }: Props) {
       </nav>
 
       <article className="ficha">
-        <Galeria imagenes={d.imagenes} nombre={p.nombre} nota={d.imagenes.some((i) => i.ruta.startsWith("/arte/"))} fondo={fondoProducto(p.slug)} />
+        <Galeria imagenes={d.imagenes} nombre={p.nombre} fondo={fondoProducto(p.slug)} />
 
         <div className="ficha-info">
           <div className="ficha-sobre">
