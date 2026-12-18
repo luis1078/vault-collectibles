@@ -12,6 +12,9 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
         <Link className="chip" href="/admin">
           Productos
         </Link>
+        <Link className="chip" href="/admin/pedidos">
+          Pedidos
+        </Link>
         <Link className="chip" href="/admin/productos/nuevo">
           + Nuevo producto
         </Link>

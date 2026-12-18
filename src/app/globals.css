@@ -269,7 +269,59 @@ h1, h2 { font-stretch: 75%; font-weight: 800; text-transform: uppercase; letter-
 .pie p { margin: 0; max-width: 34rem; }
 
 /* ---------------------------------------------------------------- pantallas medianas y chicas */
+/* ---------- Fase 2: compra, pedido, pago, lista de espera */
+.tenue { color: var(--tenue); }
+.compra, .pedido { padding-bottom: 3rem; }
+.compra h1, .pedido h1 { font-size: 2.4rem; margin-bottom: 1.2rem; }
+.compra-rejilla { display: grid; grid-template-columns: 300px 1fr; gap: 2.5rem; align-items: start; }
+.compra-img { aspect-ratio: 4 / 5; display: grid; place-items: center; margin-bottom: .8rem; }
+.compra-img img { width: 100%; height: 100%; object-fit: contain; }
+.compra-nombre { font-weight: 800; font-size: 1.15rem; margin: 0; }
+.compra-montos { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: .8rem 0 0; font-size: .92rem; }
+.compra-montos dt { color: var(--tenue); }
+.compra-montos dd { margin: 0; text-align: right; font-weight: 700; }
+.compra-form { max-width: 560px; }
+.compra-total { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .2rem 1rem; padding: .9rem 0; border-top: 2px solid var(--tinta); border-bottom: 1px solid var(--linea); }
+.compra-total span { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--tenue); }
+.compra-total strong { font-size: 1.6rem; font-stretch: 85%; }
+.compra-total small { grid-column: 1 / -1; color: var(--tenue); }
+.compra-nota { color: var(--tenue); font-size: .82rem; max-width: 560px; margin-top: 1rem; }
+.pedido-codigo { margin: 1.5rem 0 .3rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; color: var(--tenue); }
+.pedido-guardar { color: var(--tenue); font-size: .88rem; margin: -.6rem 0 1.2rem; }
+.pedido-etapas { border: 1px solid var(--linea); background: var(--blanco); margin-bottom: 1.8rem; }
+.pedido-etapas li[aria-current="step"] { color: var(--tinta); border-color: var(--mostaza); }
+.pedido-rejilla { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.pedido-sub { font-size: 1.1rem; margin: 0 0 .7rem; text-transform: uppercase; letter-spacing: .05em; }
+.pedido-acciones { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; }
+.pago { border: 2px solid var(--tinta); background: var(--blanco); padding: 1.1rem; display: grid; gap: .8rem; margin-bottom: 1.8rem; }
+.pago-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.pago-cabeza span { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--tenue); }
+.pago-cabeza strong { font-size: 1.8rem; font-stretch: 85%; }
+.pago-botones { display: flex; flex-wrap: wrap; gap: .6rem; }
+.pago-nota { margin: 0; font-size: .82rem; color: var(--tenue); background: #fbf3dc; border-left: 3px solid var(--mostaza); padding: .55rem .8rem; }
+.pagos-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.pagos-lista li { background: var(--blanco); border-left: 3px solid var(--stock); padding: .55rem .8rem; display: grid; gap: .15rem; }
+.pagos-lista li.rechazado { border-color: var(--peligro); }
+.pagos-lista small { color: var(--tenue); font-size: .78rem; }
+.avisame { display: grid; gap: .4rem; }
+.avisame label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.avisame-fila { display: flex; gap: .5rem; }
+.avisame-fila input { flex: 1; min-width: 0; background: var(--blanco); border: 1px solid var(--linea-fuerte); border-radius: 2px; padding: .6rem .75rem; font: inherit; }
+.avisame small { color: var(--tenue); font-size: .8rem; }
+.estado-pedido { display: inline-block; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: .2rem .45rem; background: var(--gris-foto); white-space: nowrap; }
+.estado-pedido.pendiente_pago { background: #fbf3dc; }
+.estado-pedido.adelanto_pagado, .estado-pedido.en_produccion { background: #e3e9fb; color: var(--preventa); }
+.estado-pedido.saldo_pendiente { background: #fde4df; color: var(--acento-oscuro); }
+.estado-pedido.pagado, .estado-pedido.enviado, .estado-pedido.entregado { background: #e7f4ec; color: var(--stock); }
+.estado-pedido.cancelado { background: #eee; color: var(--tenue); text-decoration: line-through; }
+.chip[aria-current="page"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.chip[aria-current="page"] span { color: #ccc; }
+.espera-lista { margin: 0; padding-left: 1.2rem; }
+
 @media (max-width: 960px) {
+  .compra-rejilla, .pedido-rejilla { grid-template-columns: 1fr; }
+  .compra-resumen { display: grid; grid-template-columns: 120px 1fr; gap: 0 1rem; }
+  .compra-img { grid-row: span 4; }
   .destacado-fila, .ficha { grid-template-columns: 1fr; }
   .destacado-texto { padding: 2rem 0; }
   .destacado-fila { min-height: 0; }

@@ -15,6 +15,13 @@
       "when": 1797572984881,
       "tag": "0001_imagen_ia",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797608996675,
+      "tag": "0002_pedidos",
+      "breakpoints": true
     }
   ]
 }

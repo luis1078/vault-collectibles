@@ -8,6 +8,8 @@ import { diasHasta, fechaLarga, NOMBRE_ESCALA, sku } from "@/lib/etiquetas";
 import { saldoCentimos, soles } from "@/lib/precios";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { fondoProducto } from "@/lib/arte";
+import { FormAvisame } from "@/components/tienda/FormAvisame";
+import { modoPasarela } from "@/lib/pasarela";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,14 +39,10 @@ export default async function Ficha({ params }: Props) {
   const cierre = p.estado === "preventa" && p.reservaHasta ? textoCierre(p.reservaHasta) : null;
   const cerrada = cierre?.cerrada ?? false;
 
-  const textoBoton =
-    p.estado === "preventa"
-      ? cerrada
-        ? "Consultar disponibilidad"
-        : `Reservar con ${soles(p.adelantoCentimos ?? 0)}`
-      : p.estado === "agotado"
-        ? "Avisarme si se repone"
-        : "Comprar por WhatsApp";
+  // Compra en la web (pago de prueba) si hay stock o la reserva sigue abierta; WhatsApp queda como alternativa.
+  const enWeb = (p.estado === "en_stock" && p.stock > 0) || (p.estado === "preventa" && !cerrada);
+  const textoCompra = p.estado === "preventa" ? `Reservar con ${soles(p.adelantoCentimos ?? 0)}` : "Comprar";
+  const textoWhatsApp = enWeb ? "Consultar por WhatsApp" : p.estado === "agotado" ? "Preguntar por WhatsApp" : "Consultar disponibilidad";
 
   return (
     <div className="contenedor">
@@ -115,19 +113,26 @@ export default async function Ficha({ params }: Props) {
           ) : null}
 
           <div className="ficha-acciones">
+            {enWeb ? (
+              <Link className="boton acento" href={`/comprar/${p.slug}`}>
+                {textoCompra}
+              </Link>
+            ) : p.estado === "agotado" ? (
+              <FormAvisame slug={p.slug} />
+            ) : null}
             {wa ? (
-              <a className="boton acento" href={wa} target="_blank" rel="noopener noreferrer">
-                {textoBoton}
+              <a className={`boton ${enWeb || p.estado === "agotado" ? "secundario" : "acento"}`} href={wa} target="_blank" rel="noopener noreferrer">
+                {textoWhatsApp}
               </a>
-            ) : (
-              <span className="boton acento" aria-disabled="true">
-                {textoBoton}
-              </span>
-            )}
+            ) : null}
             <small>
-              {wa
-                ? "Te abre WhatsApp con el pedido ya escrito (pieza y montos). Es una demo: no se cobra nada."
-                : "El WhatsApp de la tienda todavía no está configurado."}
+              {enWeb
+                ? modoPasarela() === "culqi"
+                  ? "Pago con tarjeta por Culqi en modo prueba: es una demo y no se cobra nada."
+                  : "Pago simulado: es una demo y no se cobra nada."
+                : wa
+                  ? "WhatsApp se abre con el mensaje ya escrito."
+                  : null}
             </small>
           </div>
 

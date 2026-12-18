@@ -50,10 +50,30 @@ services:
       - WHATSAPP_NUMERO=${WHATSAPP_NUMERO:-}
       - URL_BASE=${URL_BASE:-https://tienda.nobodi.dev}
       - TZ=${TZ:-America/Lima}
+      # Fase 2. Sin llaves de Culqi: pasarela simulada. Sin RESEND_API_KEY: los correos van a Mailpit.
+      - CULQI_PUBLICA=${CULQI_PUBLICA:-}
+      - CULQI_SECRETA=${CULQI_SECRETA:-}
+      - RESEND_API_KEY=${RESEND_API_KEY:-}
+      - CORREO_DE=${CORREO_DE:-Vault Collectibles <tienda@nobodi.dev>}
+      - MAILPIT_URL=http://tienda-correo:8025
     volumes:
       - ./data/media:/app/media
     mem_limit: 512m
     networks: [interna, homelab]
+
+  # Buzón de pruebas: atrapa los correos de la tienda sin mandarlos a nadie. Se ve en http://192.168.18.3:8025
+  tienda-correo:
+    image: axllent/mailpit:latest
+    container_name: tienda-correo
+    restart: "no"
+    profiles: ["tienda"]
+    environment:
+      - MP_MAX_MESSAGES=500
+      - TZ=${TZ:-America/Lima}
+    ports:
+      - "8025:8025"
+    mem_limit: 64m
+    networks: [interna]
 
 networks:
   interna: {}

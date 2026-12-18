@@ -20,6 +20,8 @@ import { ESCALAS, ESTADOS, type Escala, type Estado } from "@/lib/constantes";
 import { aSlug } from "@/lib/etiquetas";
 import { borrarFoto, guardarFoto } from "@/lib/media";
 import { aCentimos } from "@/lib/precios";
+import { ESTADOS_PEDIDO, type EstadoPedido } from "@/lib/constantes";
+import { avisarListaEspera, cambiarEstado } from "@/lib/pedidos";
 
 export type EstadoForm = { error?: string; ok?: string };
 
@@ -137,6 +139,7 @@ export async function guardarProducto(_prev: EstadoForm, form: FormData): Promis
   };
 
   let guardadoId: number;
+  const [antes] = id ? await db.select({ estado: productos.estado }).from(productos).where(eq(productos.id, id)) : [];
   try {
     if (id) {
       const r = await db.update(productos).set(valores).where(eq(productos.id, id)).returning({ id: productos.id });
@@ -151,7 +154,10 @@ export async function guardarProducto(_prev: EstadoForm, form: FormData): Promis
     if (codigoError(e) === "23514") return { error: "Los datos no cumplen las reglas (revisa precio, stock y adelanto)." };
     throw e;
   }
-  redirect(`/admin/productos/${guardadoId}?guardado=1`);
+  // volvió al stock: aviso a la lista de espera (una vez por correo)
+  let avisados = 0;
+  if (estado === "en_stock" && antes?.estado === "agotado") avisados = await avisarListaEspera(guardadoId);
+  redirect(`/admin/productos/${guardadoId}?guardado=1${avisados ? `&avisados=${avisados}` : ""}`);
 }
 
 export async function borrarProducto(form: FormData) {
@@ -220,4 +226,15 @@ export async function moverImagen(form: FormData) {
     });
   }
   redirect(`/admin/productos/${img.productoId}`);
+}
+
+// ------------------------------------------------------------------ pedidos
+
+export async function cambiarEstadoPedido(form: FormData) {
+  await exigirAdmin();
+  const id = Number(form.get("id"));
+  const nuevo = String(form.get("estado") ?? "") as EstadoPedido;
+  if (!Number.isInteger(id) || !ESTADOS_PEDIDO.includes(nuevo)) return;
+  const r = await cambiarEstado(id, nuevo);
+  redirect(`/admin/pedidos/${id}${r.error ? "?error=1" : "?ok=1"}`);
 }
