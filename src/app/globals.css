@@ -15,6 +15,8 @@
   --stock: #13794b;
   --agotado: #8a857c;
   --peligro: #c0271b;
+  --azul-noche: #1b2b5e;
+  --mostaza: #f2c14e;
   color-scheme: light;
 }
 
@@ -106,7 +108,15 @@ h1, h2 { font-stretch: 75%; font-weight: 800; text-transform: uppercase; letter-
 .seccion-titulo a { font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
 .seccion-titulo a:hover { color: var(--acento); }
 
+.franja-color { background: var(--azul-noche); color: #fff; margin-top: 3rem; padding: 2.5rem 0 3rem; }
+.franja-color .seccion { padding: 0; }
+.franja-color .seccion-titulo { border-color: var(--mostaza); }
+.franja-color .seccion-titulo h2 { color: #fff; }
 .pasos { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--linea); background: var(--blanco); margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.franja-color .pasos { background: transparent; border-color: rgba(255, 255, 255, .22); }
+.franja-color .pasos li { border-color: rgba(255, 255, 255, .22); }
+.franja-color .pasos li::before { color: var(--mostaza); }
+.franja-color .pasos p { color: #c9d1ea; }
 .pasos li { padding: 1.3rem 1.4rem; border-right: 1px solid var(--linea); counter-increment: paso; }
 .pasos li:last-child { border-right: 0; }
 .pasos li::before { content: "0" counter(paso); display: block; font-stretch: 75%; font-weight: 800; font-size: 1.6rem; color: var(--acento); margin-bottom: .3rem; }

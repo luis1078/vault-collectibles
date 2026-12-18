@@ -86,6 +86,7 @@ export default async function Portada() {
         </section>
       ) : null}
 
+      <div className="franja-color">
       <section className="seccion contenedor" aria-labelledby="t-preventa-como">
         <div className="seccion-titulo">
           <h2 id="t-preventa-como">Así funciona una preventa</h2>
@@ -109,6 +110,7 @@ export default async function Portada() {
           </li>
         </ol>
       </section>
+      </div>
 
       {top.length ? (
         <section className="seccion contenedor" aria-labelledby="t-destacados">

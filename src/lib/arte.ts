@@ -53,11 +53,22 @@ function tipoDeFigura(slug: string, r: () => number): keyof typeof FIGURAS {
   return tipos[Math.floor(r() * tipos.length)];
 }
 
+// [tono, saturación, luz]: coral, mostaza, salvia, celeste, lila, turquesa
+const FONDOS: [number, number, number][] = [
+  [12, 58, 86],
+  [42, 62, 83],
+  [140, 24, 83],
+  [208, 42, 86],
+  [262, 28, 87],
+  [186, 32, 83],
+];
+
 /** vista 1 = frente, 2 = del otro lado (espejada, luz contraria), 3 = detalle (más cerca). */
 export function dibujarFigura(slug: string, vista: 1 | 2 | 3): string {
   const r = semilla(slug);
   const tipo = tipoDeFigura(slug, r);
-  const fondoTono = Math.floor(r() * 40) + 25; // fondo cálido o frío según el producto, siempre neutro
+  // papel de fondo de estudio en un color pastel por producto (la figura gris resalta encima)
+  const [h, sat, l] = FONDOS[Math.floor(r() * FONDOS.length)];
   const base = r() < 0.5 ? "redonda" : "cuadrada";
   const viewBox = vista === 3 ? "210 140 380 475" : "0 0 800 1000";
   const espejo = vista === 2 ? 'transform="translate(800 0) scale(-1 1)"' : "";
@@ -74,9 +85,9 @@ export function dibujarFigura(slug: string, vista: 1 | 2 | 3): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img">
   <defs>
     <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="hsl(${fondoTono} 8% 93%)"/>
-      <stop offset=".72" stop-color="hsl(${fondoTono} 7% 86%)"/>
-      <stop offset="1" stop-color="hsl(${fondoTono} 6% 80%)"/>
+      <stop offset="0" stop-color="hsl(${h} ${sat}% ${l}%)"/>
+      <stop offset=".72" stop-color="hsl(${h} ${sat - 4}% ${l - 6}%)"/>
+      <stop offset="1" stop-color="hsl(${h} ${sat - 8}% ${l - 11}%)"/>
     </linearGradient>
     <radialGradient id="vineta" cx="50%" cy="45%" r="75%">
       <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/>
