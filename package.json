@@ -1,0 +1,27 @@
+{
+  "name": "vault-collectibles",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tienda de demostración de figuras coleccionables (marca ficticia).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:generar": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "next": "16.5.3",
+    "postgres": "^3.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "0.31.11",
+    "typescript": "~5.9.0"
+  }
+}

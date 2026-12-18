@@ -1,0 +1,63 @@
+# Vault Collectibles: tienda de demostración (tienda.nobodi.dev)
+#
+#   docker compose --profile tienda up -d --build    -> prende la tienda y su base de datos
+#   docker compose --profile tienda stop             -> la apaga (los datos quedan en ./data)
+#
+# No se prende sola al arrancar el servidor (restart: "no"), igual que Minecraft.
+# Las claves van en .env: créalo con  bash scripts/configurar.sh
+
+name: tienda
+
+services:
+  tienda-db:
+    image: postgres:16-alpine
+    container_name: tienda-db
+    restart: "no"
+    profiles: ["tienda"]
+    environment:
+      - POSTGRES_DB=tienda
+      - POSTGRES_USER=tienda
+      - POSTGRES_PASSWORD=${DB_PASSWORD:?Falta DB_PASSWORD en .env (corre bash scripts/configurar.sh)}
+      - TZ=${TZ:-America/Lima}
+    volumes:
+      - ./data/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tienda -d tienda"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    networks: [interna]
+
+  tienda:
+    build: .
+    image: vault-tienda
+    container_name: tienda
+    restart: "no"
+    profiles: ["tienda"]
+    user: "1000:1000"
+    init: true
+    depends_on:
+      tienda-db:
+        condition: service_healthy
+    ports:
+      - "3100:3000"            # para verla en la LAN / Tailscale; desde Internet entra por Caddy
+    environment:
+      - DATABASE_URL=postgres://tienda:${DB_PASSWORD}@tienda-db:5432/tienda
+      - SESSION_SECRET=${SESSION_SECRET:?Falta SESSION_SECRET en .env}
+      - ADMIN_USUARIO=${ADMIN_USUARIO:-admin}
+      - ADMIN_HASH=${ADMIN_HASH:-}
+      - WHATSAPP_NUMERO=${WHATSAPP_NUMERO:-}
+      - URL_BASE=${URL_BASE:-https://tienda.nobodi.dev}
+      - TZ=${TZ:-America/Lima}
+    volumes:
+      - ./data/media:/app/media
+    mem_limit: 512m
+    networks: [interna, homelab]
+
+networks:
+  interna: {}
+  # la red del homelab: así Caddy (contenedor "portfolio") llega a tienda:3000
+  homelab:
+    external: true
+    name: homelab_default

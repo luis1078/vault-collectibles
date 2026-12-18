@@ -1,0 +1,220 @@
+{
+  "_nota": "Datos de demostración: franquicias, fabricantes, productos y precios inventados. Cualquier parecido es coincidencia.",
+  "franquicias": [
+    { "nombre": "Crónicas del Ocaso", "slug": "cronicas-del-ocaso" },
+    { "nombre": "Mecha Andina", "slug": "mecha-andina" },
+    { "nombre": "Neón 2099", "slug": "neon-2099" },
+    { "nombre": "Reino de Ceniza", "slug": "reino-de-ceniza" },
+    { "nombre": "Leyendas del Pacífico", "slug": "leyendas-del-pacifico" },
+    { "nombre": "Kuro Shinobi", "slug": "kuro-shinobi" }
+  ],
+  "fabricantes": [
+    { "nombre": "Forja Escultórica", "slug": "forja-escultorica" },
+    { "nombre": "Atelier Nébula", "slug": "atelier-nebula" },
+    { "nombre": "Studio Quimera", "slug": "studio-quimera" },
+    { "nombre": "Altamar Works", "slug": "altamar-works" }
+  ],
+  "productos": [
+    {
+      "slug": "guardian-del-ocaso-premium",
+      "nombre": "Guardián del Ocaso · Edición Premium",
+      "franquicia": "cronicas-del-ocaso", "fabricante": "forja-escultorica",
+      "escala": "1/4", "altoCm": 68, "material": "Resina polystone y capa de tela",
+      "edicionLimitada": 500,
+      "descripcion": "El último guardián de la ciudadela, esculpido en el instante en que desenvaina la hoja del crepúsculo. Base con iluminación LED, capa de tela con alambre moldeable y certificado numerado.",
+      "precio": 5490, "estado": "preventa", "adelanto": 1100, "reservaEnDias": 12, "llegadaEstimada": "T4 2027", "destacado": true
+    },
+    {
+      "slug": "guardian-del-ocaso-sixth",
+      "nombre": "Guardián del Ocaso 1/6",
+      "franquicia": "cronicas-del-ocaso", "fabricante": "atelier-nebula",
+      "escala": "1/6", "altoCm": 31, "material": "PVC, ABS y tela",
+      "descripcion": "Figura articulada con más de 30 puntos de articulación, tres pares de manos intercambiables, espada, escudo y capa de tela.",
+      "precio": 1290, "estado": "en_stock", "stock": 6, "destacado": true
+    },
+    {
+      "slug": "hechicera-de-las-brasas",
+      "nombre": "Hechicera de las Brasas",
+      "franquicia": "cronicas-del-ocaso", "fabricante": "forja-escultorica",
+      "escala": "1/4", "altoCm": 59, "material": "Resina polystone",
+      "edicionLimitada": 350,
+      "descripcion": "Estatua con efectos de fuego en resina translúcida y base de ruinas. Incluye cabeza alternativa con capucha.",
+      "precio": 4890, "estado": "preventa", "adelanto": 980, "reservaEnDias": 40, "llegadaEstimada": "T1 2028"
+    },
+    {
+      "slug": "caballero-errante-busto",
+      "nombre": "Caballero Errante · Busto",
+      "franquicia": "cronicas-del-ocaso", "fabricante": "studio-quimera",
+      "escala": "sin_escala", "altoCm": 24, "material": "Resina pintada a mano",
+      "edicionLimitada": 800,
+      "descripcion": "Busto a escala 1:1 del caballero errante, con yelmo desmontable y pedestal de mármol sintético.",
+      "precio": 1490, "estado": "agotado"
+    },
+    {
+      "slug": "condor-mk-ii",
+      "nombre": "Cóndor MK-II",
+      "franquicia": "mecha-andina", "fabricante": "altamar-works",
+      "escala": "1/10", "altoCm": 26, "material": "Aleación de zinc y ABS",
+      "descripcion": "Mecha transformable con piezas de metal fundido, alas desplegables y luces LED en la cabina. Incluye base de exhibición.",
+      "precio": 890, "estado": "en_stock", "stock": 9, "destacado": true
+    },
+    {
+      "slug": "apu-titan-de-los-andes",
+      "nombre": "Apu, Titán de los Andes",
+      "franquicia": "mecha-andina", "fabricante": "forja-escultorica",
+      "escala": "1/4", "altoCm": 72, "material": "Resina polystone y metal",
+      "edicionLimitada": 299,
+      "descripcion": "El mecha guardián de las cumbres, sobre una base de roca nevada con escarcha. Núcleo con iluminación pulsante.",
+      "precio": 6290, "estado": "preventa", "adelanto": 1500, "reservaEnDias": 5, "llegadaEstimada": "T3 2027", "destacado": true
+    },
+    {
+      "slug": "vicuna-explorador",
+      "nombre": "Vicuña · Unidad Exploradora",
+      "franquicia": "mecha-andina", "fabricante": "altamar-works",
+      "escala": "1/10", "altoCm": 18, "material": "ABS y PVC",
+      "descripcion": "Unidad ligera de reconocimiento con antenas articuladas y piloto en miniatura.",
+      "precio": 420, "estado": "en_stock", "stock": 2
+    },
+    {
+      "slug": "kallpa-armadura-pesada",
+      "nombre": "Kallpa · Armadura Pesada",
+      "franquicia": "mecha-andina", "fabricante": "atelier-nebula",
+      "escala": "1/6", "altoCm": 35, "material": "Aleación, ABS y PVC",
+      "descripcion": "Armadura de asalto con blindaje de metal, cañón de riel y sistema de escape con efecto de humo.",
+      "precio": 1890, "estado": "preventa", "adelanto": 400, "reservaEnDias": 25, "llegadaEstimada": "Noviembre 2027"
+    },
+    {
+      "slug": "runner-zero",
+      "nombre": "Runner Zero",
+      "franquicia": "neon-2099", "fabricante": "atelier-nebula",
+      "escala": "1/6", "altoCm": 30, "material": "PVC, ABS y chaqueta de cuero sintético",
+      "descripcion": "La mensajera más rápida del distrito bajo. Chaqueta con forro, visor translúcido y moto en miniatura como accesorio.",
+      "precio": 1590, "estado": "en_stock", "stock": 4, "destacado": true
+    },
+    {
+      "slug": "oraculo-de-silicio",
+      "nombre": "Oráculo de Silicio",
+      "franquicia": "neon-2099", "fabricante": "studio-quimera",
+      "escala": "1/7", "altoCm": 27, "material": "PVC y ABS",
+      "descripcion": "La IA que gobierna la ciudad, representada con cables translúcidos y base de pantallas holográficas.",
+      "precio": 690, "estado": "en_stock", "stock": 11
+    },
+    {
+      "slug": "detective-lluvia-acida",
+      "nombre": "Detective de la Lluvia Ácida",
+      "franquicia": "neon-2099", "fabricante": "forja-escultorica",
+      "escala": "1/4", "altoCm": 61, "material": "Resina polystone y gabardina de tela",
+      "edicionLimitada": 400,
+      "descripcion": "Diorama con farola funcional, charcos con reflejo y efecto de lluvia en resina transparente.",
+      "precio": 4590, "estado": "preventa", "adelanto": 900, "reservaEnDias": 60, "llegadaEstimada": "T2 2028"
+    },
+    {
+      "slug": "glitch-busto",
+      "nombre": "Glitch · Busto Holográfico",
+      "franquicia": "neon-2099", "fabricante": "studio-quimera",
+      "escala": "sin_escala", "altoCm": 22, "material": "Resina con pintura iridiscente",
+      "descripcion": "Busto con acabado iridiscente que cambia de color según el ángulo de la luz.",
+      "precio": 990, "estado": "agotado"
+    },
+    {
+      "slug": "dragon-de-ceniza-ancestral",
+      "nombre": "Dragón de Ceniza Ancestral",
+      "franquicia": "reino-de-ceniza", "fabricante": "forja-escultorica",
+      "escala": "sin_escala", "altoCm": 74, "material": "Resina polystone",
+      "edicionLimitada": 250,
+      "descripcion": "La pieza más grande del catálogo: el dragón ancestral sobre un volcán con brasas LED. Envergadura de 82 cm.",
+      "precio": 6890, "estado": "preventa", "adelanto": 1700, "reservaEnDias": 18, "llegadaEstimada": "T4 2027", "destacado": true
+    },
+    {
+      "slug": "cria-de-dragon",
+      "nombre": "Cría de Dragón",
+      "franquicia": "reino-de-ceniza", "fabricante": "studio-quimera",
+      "escala": "1/7", "altoCm": 16, "material": "PVC",
+      "descripcion": "Una cría curiosa saliendo del huevo. Incluye dos cabezas intercambiables.",
+      "precio": 380, "estado": "en_stock", "stock": 15
+    },
+    {
+      "slug": "jinete-del-volcan",
+      "nombre": "Jinete del Volcán",
+      "franquicia": "reino-de-ceniza", "fabricante": "atelier-nebula",
+      "escala": "1/6", "altoCm": 42, "material": "PVC, ABS y armadura de metal",
+      "descripcion": "Jinete con armadura de metal y montura articulada. Se vende con la bestia de guerra.",
+      "precio": 2790, "estado": "en_stock", "stock": 1
+    },
+    {
+      "slug": "reina-de-las-escamas",
+      "nombre": "Reina de las Escamas",
+      "franquicia": "reino-de-ceniza", "fabricante": "forja-escultorica",
+      "escala": "1/4", "altoCm": 57, "material": "Resina polystone",
+      "edicionLimitada": 300,
+      "descripcion": "La soberana del reino, en su trono de escamas. Corona de metal grabado.",
+      "precio": 5190, "estado": "preventa", "adelanto": 1000, "reservaEnDias": 33, "llegadaEstimada": "T1 2028"
+    },
+    {
+      "slug": "kraken-del-humboldt",
+      "nombre": "Kraken del Humboldt",
+      "franquicia": "leyendas-del-pacifico", "fabricante": "altamar-works",
+      "escala": "sin_escala", "altoCm": 48, "material": "Resina translúcida y polystone",
+      "edicionLimitada": 500,
+      "descripcion": "Tentáculos en resina translúcida azul que atrapan un velero en miniatura.",
+      "precio": 3290, "estado": "en_stock", "stock": 3, "destacado": true
+    },
+    {
+      "slug": "navegante-de-las-mareas",
+      "nombre": "Navegante de las Mareas",
+      "franquicia": "leyendas-del-pacifico", "fabricante": "atelier-nebula",
+      "escala": "1/6", "altoCm": 30, "material": "PVC, ABS y tela",
+      "descripcion": "Capitana con catalejo, sable y loro mecánico. Abrigo de tela con botones metálicos.",
+      "precio": 1390, "estado": "preventa", "adelanto": 280, "reservaEnDias": 9, "llegadaEstimada": "Octubre 2027"
+    },
+    {
+      "slug": "sirena-de-coral",
+      "nombre": "Sirena de Coral",
+      "franquicia": "leyendas-del-pacifico", "fabricante": "studio-quimera",
+      "escala": "1/7", "altoCm": 25, "material": "PVC y resina transparente",
+      "descripcion": "Figura sobre una ola de resina transparente con arrecife pintado a mano.",
+      "precio": 590, "estado": "en_stock", "stock": 7
+    },
+    {
+      "slug": "faro-de-los-ahogados",
+      "nombre": "Faro de los Ahogados · Diorama",
+      "franquicia": "leyendas-del-pacifico", "fabricante": "altamar-works",
+      "escala": "1/10", "altoCm": 34, "material": "Resina y LED",
+      "descripcion": "Diorama con faro iluminado y espectros en resina fosforescente.",
+      "precio": 1190, "estado": "borrador"
+    },
+    {
+      "slug": "kage-maestro-de-sombras",
+      "nombre": "Kage, Maestro de Sombras",
+      "franquicia": "kuro-shinobi", "fabricante": "forja-escultorica",
+      "escala": "1/4", "altoCm": 63, "material": "Resina polystone y tela",
+      "edicionLimitada": 450,
+      "descripcion": "Estatua dinámica con efecto de humo de sombras y katana de metal desmontable.",
+      "precio": 4990, "estado": "en_stock", "stock": 2, "destacado": true
+    },
+    {
+      "slug": "kunoichi-del-loto",
+      "nombre": "Kunoichi del Loto",
+      "franquicia": "kuro-shinobi", "fabricante": "atelier-nebula",
+      "escala": "1/6", "altoCm": 28, "material": "PVC, ABS y tela",
+      "descripcion": "Figura articulada con abanicos de combate, kunais y pétalos de efecto.",
+      "precio": 1250, "estado": "en_stock", "stock": 5
+    },
+    {
+      "slug": "oni-guardian-del-templo",
+      "nombre": "Oni, Guardián del Templo",
+      "franquicia": "kuro-shinobi", "fabricante": "studio-quimera",
+      "escala": "1/7", "altoCm": 29, "material": "PVC",
+      "descripcion": "El guardián del templo con su maza de hierro, sobre escalinatas de piedra.",
+      "precio": 760, "estado": "preventa", "adelanto": 150, "reservaEnDias": 50, "llegadaEstimada": "Diciembre 2027"
+    },
+    {
+      "slug": "pergamino-del-clan",
+      "nombre": "Pergamino del Clan · Réplica",
+      "franquicia": "kuro-shinobi", "fabricante": "altamar-works",
+      "escala": "sin_escala", "altoCm": 40, "material": "Madera, papel washi y metal",
+      "descripcion": "Réplica del pergamino sellado del clan, con soporte de madera lacada.",
+      "precio": 650, "estado": "agotado"
+    }
+  ]
+}
