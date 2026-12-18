@@ -67,8 +67,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 VAULT<span>COLLECTIBLES</span>
               </p>
               <p>
-                Proyecto de portafolio de <a href="https://nobodi.dev">Luis Florencio</a>. Las imágenes son prototipos
-                dibujados por código; ningún producto es real.
+                Proyecto de portafolio de <a href="https://nobodi.dev">Luis Florencio</a>. Las fotos se generaron con IA
+                (Stable Diffusion, en un servidor propio); ningún producto es real.
               </p>
             </div>
             <div>
